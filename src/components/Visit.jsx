@@ -1,7 +1,7 @@
 import { useLang } from '../i18n.js';
 import { site, telLink, waLink, orderLink, isOpenNow } from '../data/site.js';
 import Reveal from './Reveal.jsx';
-import { PinIcon, PhoneIcon, ClockIcon, ChatIcon, ArrowIcon } from './Icons.jsx';
+import { PinIcon, PhoneIcon, ClockIcon, ChatIcon, ArrowIcon, MailIcon } from './Icons.jsx';
 
 export default function Visit() {
   const { t } = useLang();
@@ -20,7 +20,7 @@ export default function Visit() {
               <PinIcon />
               <div>
                 <span>{t('where')}</span>
-                <a href={site.mapsLink} target="_blank" rel="noreferrer">{site.name}, {site.address}</a>
+                <a href={site.mapsLink} target="_blank" rel="noreferrer">{site.address}</a>
               </div>
             </li>
             <li>
@@ -28,6 +28,13 @@ export default function Visit() {
               <div>
                 <span>{t('phone')}</span>
                 <a href={telLink()}>{site.phoneDisplay}</a>
+              </div>
+            </li>
+            <li>
+              <MailIcon />
+              <div>
+                <span>Email</span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </div>
             </li>
             {site.hours && (

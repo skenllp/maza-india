@@ -44,6 +44,13 @@ export const ClockIcon = (p) => (
   </svg>
 );
 
+export const MailIcon = (p) => (
+  <svg {...base} {...p}>
+    <rect x="2" y="4" width="20" height="16" rx="3" />
+    <path d="m2 7 10 6 10-6" />
+  </svg>
+);
+
 export const ArrowIcon = (p) => (
   <svg {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />

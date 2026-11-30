@@ -5,7 +5,9 @@
 export const site = {
   name: 'MAZA India',
   tagline: 'Where great taste meets unforgettable moments.',
-  address: 'Parappanangadi, Kerala',
+  legalName: 'MAZA Restaurant Private Limited',
+  address: 'Calicut Road, Parappanangadi, Malappuram, Kerala',
+  email: 'mazakerala@gmail.com',
 
   orderLink: 'https://mazaindia.jakacloud.com/en/', // online ordering
 

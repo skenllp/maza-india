@@ -74,6 +74,10 @@ export default function Menu() {
             ))}
           </motion.div>
         </AnimatePresence>
+        <p className="menu__note">
+          Prices in ₹, as listed on our online ordering page. Prices and availability may change.{' '}
+          <a href={orderLink()} target="_blank" rel="noreferrer">See the full menu and order →</a>
+        </p>
       </div>
     </section>
   );
