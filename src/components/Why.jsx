@@ -1,4 +1,3 @@
-import { useLang } from '../i18n.js';
 import Reveal from './Reveal.jsx';
 
 const points = [
@@ -9,13 +8,12 @@ const points = [
 ];
 
 export default function Why() {
-  const { t } = useLang();
   return (
     <section id="why" className="section section--dark">
       <div className="container why">
         <Reveal className="why__head">
-          <p className="eyebrow eyebrow--gold">{t('whyEyebrow')}</p>
-          <h2 className="h2">{t('whyTitle')}</h2>
+          <p className="eyebrow eyebrow--gold">Why MAZA</p>
+          <h2 className="h2">Unforgettable moments, one bite at a time</h2>
         </Reveal>
         <div className="why__grid">
           {points.map((p, i) => (

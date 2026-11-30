@@ -1,4 +1,3 @@
-import { useLang } from '../i18n.js';
 import Reveal from './Reveal.jsx';
 import AutoVideo from './AutoVideo.jsx';
 
@@ -10,14 +9,13 @@ const clips = [
 ];
 
 export default function Inside() {
-  const { t } = useLang();
   return (
     <section id="inside" className="section section--tight">
       <div className="container">
         <Reveal className="section__head inside__head">
           <div>
-            <p className="eyebrow">{t('insideEyebrow')}</p>
-            <h2 className="h2">{t('insideTitle')}</h2>
+            <p className="eyebrow">Inside MAZA</p>
+            <h2 className="h2">Welcome to the world of taste</h2>
           </div>
           <p className="inside__lede">
             A bright, spacious place to sit down with family and friends, right here in Parappanangadi.

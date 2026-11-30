@@ -1,32 +1,46 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useLang } from '../i18n.js';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { site, orderLink, isOpenNow } from '../data/site.js';
 import { ArrowIcon, PinIcon } from './Icons.jsx';
-import { srcSet } from '../img.js';
 
 const ease = [0.22, 1, 0.36, 1];
+const words = ['TASTE', 'THE', 'MAZA.'];
+
+// Cut-out product photos in public/images/hero.
+const products = [
+  { id: 'bucket', name: 'Broast Bucket · 8 pcs', alt: 'MAZA bucket of broasted chicken with fries, khubz and dips' },
+  { id: 'burger', name: 'Maza Maple Burger', alt: 'Maza Maple Burger with crispy chicken, cheese and slaw' },
+  { id: 'box', name: 'Broast Box · 2 pcs', alt: 'MAZA box with two pieces of broasted chicken, fries and dips' },
+];
 
 export default function Hero() {
-  const { t } = useLang();
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08]);
   const open = isOpenNow(site.hours);
 
-  const words = ['TASTE', 'THE', 'MAZA.'];
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const product = products[active];
+
+  // Rotate through the products until the visitor picks one.
+  useEffect(() => {
+    if (!auto || reduce) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % products.length), 4500);
+    return () => clearInterval(id);
+  }, [auto, reduce]);
 
   return (
     <section id="top" ref={ref} className="hero">
-      <div className="hero__glow" aria-hidden="true" />
       <div className="container hero__grid">
-        <div className="hero__copy">
+        <div className="hero__intro">
           <motion.p className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
             {open !== null && (
-              <span className={`status ${open ? 'status--open' : ''}`}>{open ? t('openNow') : t('closedNow')}</span>
+              <span className={`status ${open ? 'status--open' : ''}`}>{open ? 'Open now' : 'Closed now'}</span>
             )}
-            {t('eyebrow')}
+            Fried chicken · Parappanangadi, Kerala
           </motion.p>
 
           <h1 className="hero__title">
@@ -39,23 +53,10 @@ export default function Hero() {
                   transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease }}
                 >
                   {w}
-                </motion.span>
+                </motion.span>{' '}
               </span>
             ))}
           </h1>
-
-          <motion.p className="hero__lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease }}>
-            {t('heroLine')}
-          </motion.p>
-
-          <motion.div className="hero__ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
-            <a className="btn btn--red" href={orderLink()} target="_blank" rel="noreferrer">
-              {t('orderOnline')} <ArrowIcon />
-            </a>
-            <a className="btn btn--ghost" href={site.mapsLink} target="_blank" rel="noreferrer">
-              <PinIcon /> {t('directions')}
-            </a>
-          </motion.div>
         </div>
 
         <motion.div
@@ -64,25 +65,56 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.2, ease }}
         >
-          <motion.div className="hero__frame" style={{ y: imgY }}>
-            {site.heroVideo ? (
-              <video src={site.heroVideo} autoPlay muted loop playsInline poster="images/burger.jpg" />
-            ) : (
-              <picture>
-                <source media="(max-width: 720px)" srcSet="images/burger-hero.jpg" />
-                <motion.img style={{ scale: imgScale }} src="images/burger.jpg" srcSet={srcSet('images/burger.jpg')} sizes="(max-width: 960px) 100vw, 640px" fetchpriority="high" alt="MAZA crispy chicken burger with cheese and lettuce" />
-              </picture>
-            )}
+          <motion.div className="hero__stage" style={{ y: stageY, scale: stageScale }}>
+            <div className="hero__ring" aria-hidden="true" />
+            <AnimatePresence initial={false}>
+              <motion.img
+                key={product.id}
+                className="hero__product"
+                src={`images/hero/${product.id}.webp`}
+                alt={product.alt}
+                width="800"
+                height="700"
+                initial={{ opacity: 0, x: 60, rotate: 6 }}
+                animate={{ opacity: 1, x: 0, rotate: 0 }}
+                exit={{ opacity: 0, x: -60, rotate: -6 }}
+                transition={{ duration: 0.7, ease }}
+              />
+            </AnimatePresence>
           </motion.div>
-          <motion.div
-            className="hero__badge"
-            initial={{ opacity: 0, rotate: -20, scale: 0.6 }}
-            animate={{ opacity: 1, rotate: -8, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.9, ease }}
-          >
-            <img src="images/logo.png" alt="" />
-          </motion.div>
+          <p className="hero__caption">{product.name}</p>
+          <div className="hero__picks" role="group" aria-label="Featured dishes">
+            {products.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                className="hero__pick"
+                aria-pressed={i === active}
+                aria-label={p.name}
+                onClick={() => {
+                  setActive(i);
+                  setAuto(false);
+                }}
+              >
+                <img src={`images/hero/${p.id}.webp`} alt="" />
+              </button>
+            ))}
+          </div>
         </motion.div>
+
+        <div className="hero__text">
+          <motion.p className="hero__lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.55, ease }}>
+            Where great taste meets unforgettable moments. Crispy, golden chicken made to be shared with the people you love.
+          </motion.p>
+          <motion.div className="hero__ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
+            <a className="btn btn--red" href={orderLink()} target="_blank" rel="noreferrer">
+              Order online <ArrowIcon />
+            </a>
+            <a className="btn btn--ghost" href={site.mapsLink} target="_blank" rel="noreferrer">
+              <PinIcon /> Directions
+            </a>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

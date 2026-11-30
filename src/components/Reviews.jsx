@@ -1,18 +1,16 @@
-import { useLang } from '../i18n.js';
 import { reviews } from '../data/reviews.js';
 import Reveal from './Reveal.jsx';
 import { StarIcon } from './Icons.jsx';
 
 export default function Reviews() {
-  const { t } = useLang();
   if (!reviews.length) return null;
 
   return (
     <section className="section">
       <div className="container">
         <Reveal className="section__head">
-          <p className="eyebrow">{t('reviewsEyebrow')}</p>
-          <h2 className="h2">{t('reviewsTitle')}</h2>
+          <p className="eyebrow">Loved by guests</p>
+          <h2 className="h2">What people say</h2>
         </Reveal>
         <div className="reviews">
           {reviews.map((r, i) => (

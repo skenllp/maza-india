@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useLang } from '../i18n.js';
 import { menu } from '../data/menu.js';
 import { orderLink } from '../data/site.js';
 import Reveal from './Reveal.jsx';
-import { srcSet } from '../img.js';
 import { ArrowIcon } from './Icons.jsx';
 
 export default function Menu() {
-  const { t } = useLang();
   const [active, setActive] = useState(0);
   const cat = menu[active];
 
@@ -16,8 +13,8 @@ export default function Menu() {
     <section id="menu" className="section">
       <div className="container">
         <Reveal className="section__head">
-          <p className="eyebrow">{t('menuEyebrow')}</p>
-          <h2 className="h2">{t('menuTitle')}</h2>
+          <p className="eyebrow">On the menu</p>
+          <h2 className="h2">Favourites at MAZA</h2>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -55,18 +52,13 @@ export default function Menu() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.5 }}
               >
-                {item.image ? (
-                  <div className="dish__img">
-                    <img src={item.image} srcSet={srcSet(item.image)} sizes="(max-width: 720px) 96px, 400px" alt={item.name} loading="lazy" decoding="async" />
-                  </div>
-                ) : (
-                  <div className="dish__num">{String(i + 1).padStart(2, '0')}</div>
-                )}
+                <div className="dish__img">
+                  <img src={item.image} width="800" height="800" alt={item.name} loading="lazy" decoding="async" />
+                </div>
                 {item.tag && <span className="dish__tag">{item.tag}</span>}
                 <h3>{item.name}</h3>
                 <p>{item.desc}</p>
                 <div className="dish__foot">
-                  {item.price != null && <span className="dish__price">₹{item.price}</span>}
                   <a className="dish__order" href={orderLink()} target="_blank" rel="noreferrer" aria-label={`Order ${item.name} online`}>
                     Order <ArrowIcon width={16} height={16} />
                   </a>
@@ -75,10 +67,12 @@ export default function Menu() {
             ))}
           </motion.div>
         </AnimatePresence>
-        <p className="menu__note">
-          Prices and today's availability are on our online ordering page.{' '}
-          <a href={orderLink()} target="_blank" rel="noreferrer">See the full menu and order →</a>
-        </p>
+        <div className="menu__cta">
+          <a className="btn btn--red" href={orderLink()} target="_blank" rel="noreferrer">
+            See prices and order online <ArrowIcon />
+          </a>
+          <p className="menu__note">Today's prices and availability are on our online ordering page.</p>
+        </div>
       </div>
     </section>
   );

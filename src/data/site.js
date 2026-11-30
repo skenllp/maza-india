@@ -17,16 +17,13 @@ export const site = {
   whatsappMessage: "Hi MAZA! I'd like to place an order.",
 
   instagram: 'maza_india',
-  mapsLink: 'https://share.google/vvQRukdSRWtvvbsfD',
+  // Opens directions to the Google Maps listing.
+  mapsLink: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Maza Broasted, 3V44+939, Kodappali, Kerala 676303')}`,
   mapEmbedQuery: 'MAZA India, Parappanangadi, Kerala',
 
   // Opening hours (24h format). Set to null to hide the hours and the "Open now" badge.
   // Example: { open: '11:00', close: '23:30', label: 'Every day · 11 AM – 11:30 PM' }
   hours: null,
-
-  // Optional looping hero video, e.g. '/videos/hero.mp4' (put the file in public/videos).
-  // When set, it replaces the hero image.
-  heroVideo: null,
 };
 
 export const waLink = () =>
