@@ -4,10 +4,9 @@ import AutoVideo from './AutoVideo.jsx';
 
 const clips = [
   { n: 1, label: 'The MAZA order counter', main: true },
-  { n: 3, label: 'Menu boards above the planters' },
   { n: 2, label: 'Seating area by the windows' },
   { n: 4, label: 'The main dining hall' },
-  { n: 5, label: 'Booths and family tables' },
+  { n: 5, label: 'Booths and family tables', wide: true },
 ];
 
 export default function Inside() {
@@ -26,7 +25,7 @@ export default function Inside() {
         </Reveal>
         <div className="inside">
           {clips.map((c, i) => (
-            <Reveal key={c.n} delay={i * 0.06} className={`inside__tile ${c.main ? 'inside__tile--main' : ''}`}>
+            <Reveal key={c.n} delay={i * 0.06} className={`inside__tile ${c.main ? 'inside__tile--main' : ''} ${c.wide ? 'inside__tile--wide' : ''}`}>
               <AutoVideo src={`videos/interior-${c.n}.mp4`} poster={`videos/interior-${c.n}.jpg`} label={c.label} />
             </Reveal>
           ))}

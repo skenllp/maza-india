@@ -68,7 +68,10 @@ export default function Hero() {
             {site.heroVideo ? (
               <video src={site.heroVideo} autoPlay muted loop playsInline poster="images/burger.jpg" />
             ) : (
-              <motion.img style={{ scale: imgScale }} src="images/burger.jpg" srcSet={srcSet('images/burger.jpg')} sizes="(max-width: 960px) 100vw, 640px" fetchpriority="high" alt="MAZA crispy chicken burger with cheese and lettuce" />
+              <picture>
+                <source media="(max-width: 720px)" srcSet="images/burger-hero.jpg" />
+                <motion.img style={{ scale: imgScale }} src="images/burger.jpg" srcSet={srcSet('images/burger.jpg')} sizes="(max-width: 960px) 100vw, 640px" fetchpriority="high" alt="MAZA crispy chicken burger with cheese and lettuce" />
+              </picture>
             )}
           </motion.div>
           <motion.div
