@@ -4,6 +4,7 @@ import { useLang } from '../i18n.js';
 import { menu } from '../data/menu.js';
 import { orderLink } from '../data/site.js';
 import Reveal from './Reveal.jsx';
+import { srcSet } from '../img.js';
 import { ArrowIcon } from './Icons.jsx';
 
 export default function Menu() {
@@ -56,7 +57,7 @@ export default function Menu() {
               >
                 {item.image ? (
                   <div className="dish__img">
-                    <img src={item.image} alt={item.name} loading="lazy" />
+                    <img src={item.image} srcSet={srcSet(item.image)} sizes="(max-width: 720px) 96px, 400px" alt={item.name} loading="lazy" decoding="async" />
                   </div>
                 ) : (
                   <div className="dish__num">{String(i + 1).padStart(2, '0')}</div>
@@ -65,7 +66,7 @@ export default function Menu() {
                 <h3>{item.name}</h3>
                 <p>{item.desc}</p>
                 <div className="dish__foot">
-                  {item.price != null ? <span className="dish__price">₹{item.price}</span> : <span />}
+                  {item.price != null && <span className="dish__price">₹{item.price}</span>}
                   <a className="dish__order" href={orderLink()} target="_blank" rel="noreferrer" aria-label={`Order ${item.name} online`}>
                     Order <ArrowIcon width={16} height={16} />
                   </a>
@@ -75,7 +76,7 @@ export default function Menu() {
           </motion.div>
         </AnimatePresence>
         <p className="menu__note">
-          Prices in ₹, as listed on our online ordering page. Prices and availability may change.{' '}
+          Prices and today's availability are on our online ordering page.{' '}
           <a href={orderLink()} target="_blank" rel="noreferrer">See the full menu and order →</a>
         </p>
       </div>

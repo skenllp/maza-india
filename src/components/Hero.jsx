@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLang } from '../i18n.js';
 import { site, orderLink, isOpenNow } from '../data/site.js';
 import { ArrowIcon, PinIcon } from './Icons.jsx';
+import { srcSet } from '../img.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -67,7 +68,7 @@ export default function Hero() {
             {site.heroVideo ? (
               <video src={site.heroVideo} autoPlay muted loop playsInline poster="images/burger.jpg" />
             ) : (
-              <motion.img style={{ scale: imgScale }} src="images/burger.jpg" alt="MAZA crispy chicken burger with cheese and lettuce" />
+              <motion.img style={{ scale: imgScale }} src="images/burger.jpg" srcSet={srcSet('images/burger.jpg')} sizes="(max-width: 960px) 100vw, 640px" fetchpriority="high" alt="MAZA crispy chicken burger with cheese and lettuce" />
             )}
           </motion.div>
           <motion.div
