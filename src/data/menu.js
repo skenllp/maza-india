@@ -13,9 +13,16 @@ export const menu = [
     ],
   },
   {
-    category: 'Boxes & Combos',
+    category: 'Burgers',
     items: [
-      { name: 'Family Box', desc: 'A full box of crispy chicken for the whole table.', price: null, tag: 'Best for groups', image: 'images/family-box.jpg' },
+      { name: 'Crispy Chicken Burger', desc: 'Crispy fried chicken, melted cheese, fresh lettuce and creamy sauce in a soft toasted bun.', price: null, tag: 'New', image: 'images/burger.jpg' },
+    ],
+  },
+  {
+    category: 'Buckets & Boxes',
+    items: [
+      { name: 'Family Bucket', desc: 'A full bucket of crispy chicken, made for sharing.', price: null, tag: 'Best for groups', image: 'images/bucket.jpg' },
+      { name: 'Family Box', desc: 'A full box of crispy chicken for the whole table.', price: null, image: 'images/family-box.jpg' },
       { name: 'Meal Combo', desc: 'Chicken, a side and a drink in one easy order.', price: null, image: 'images/box-front.jpg' },
     ],
   },

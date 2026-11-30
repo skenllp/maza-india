@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../i18n.js';
-import { site, telLink } from '../data/site.js';
-import { PhoneIcon } from './Icons.jsx';
+import { orderLink } from '../data/site.js';
 
 export default function Nav() {
   const { t, lang, setLang } = useLang();
@@ -18,11 +17,11 @@ export default function Nav() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="container nav__inner">
         <a href="#top" className="brand" aria-label="MAZA India home">
-          <img src="images/logo.png" alt="" width="44" height="44" />
-          <span>MAZA</span>
+          <img src="images/logo-wide.png" alt="MAZA" width="128" height="50" />
         </a>
         <nav className="nav__links" aria-label="Main">
           <a href="#menu">{t('navMenu')}</a>
+          <a href="#inside">{t('insideEyebrow')}</a>
           <a href="#why">{t('navWhy')}</a>
           <a href="#visit">{t('navVisit')}</a>
         </nav>
@@ -35,9 +34,8 @@ export default function Nav() {
               മല
             </button>
           </div>
-          <a className="btn btn--red btn--sm nav__call" href={telLink()}>
-            <PhoneIcon width={16} height={16} />
-            {site.phoneDisplay}
+          <a className="btn btn--red btn--sm nav__call" href={orderLink()} target="_blank" rel="noreferrer">
+            {t('orderOnline')}
           </a>
         </div>
       </div>

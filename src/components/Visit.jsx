@@ -1,7 +1,7 @@
 import { useLang } from '../i18n.js';
-import { site, telLink, waLink, isOpenNow } from '../data/site.js';
+import { site, telLink, waLink, orderLink, isOpenNow } from '../data/site.js';
 import Reveal from './Reveal.jsx';
-import { PinIcon, PhoneIcon, ClockIcon, ChatIcon } from './Icons.jsx';
+import { PinIcon, PhoneIcon, ClockIcon, ChatIcon, ArrowIcon } from './Icons.jsx';
 
 export default function Visit() {
   const { t } = useLang();
@@ -45,8 +45,11 @@ export default function Visit() {
           </ul>
 
           <div className="hero__ctas">
-            <a className="btn btn--red" href={waLink()} target="_blank" rel="noreferrer">
-              <ChatIcon /> {t('orderWa')}
+            <a className="btn btn--red" href={orderLink()} target="_blank" rel="noreferrer">
+              {t('orderOnline')} <ArrowIcon />
+            </a>
+            <a className="btn btn--ghost" href={waLink()} target="_blank" rel="noreferrer">
+              <ChatIcon /> WhatsApp
             </a>
             <a className="btn btn--ghost" href={telLink()}>
               <PhoneIcon /> {t('callUs')}

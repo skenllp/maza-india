@@ -21,7 +21,9 @@ After deploying, replace `https://YOUR-DOMAIN` in `index.html` with your real do
 
 | What | Where |
 |---|---|
-| Phone, WhatsApp, Instagram, map link, opening hours, hero video | `src/data/site.js` |
+| Online order link, phone, WhatsApp, Instagram, map link, opening hours | `src/data/site.js` |
+| Interior videos (5 clips, 720p, no sound) | `public/videos/` + `src/components/Inside.jsx` |
+| Owners photo and text (add their names here) | `public/images/owners.jpg` + `src/components/Team.jsx` |
 | Menu items, categories, prices | `src/data/menu.js` (**currently sample items – replace with the real menu**) |
 | Customer reviews (section hidden until you add some) | `src/data/reviews.js` |
 | English / Malayalam text | `src/i18n.js` (have a native speaker check the Malayalam) |
@@ -40,7 +42,10 @@ Put a short muted clip at `public/videos/hero.mp4` and set `heroVideo: '/videos/
 
 - Animated hero with parallax and word-by-word headline reveal
 - Scrolling brand marquee
-- Menu with animated category tabs and "Order on WhatsApp" on every item
+- "Order online" buttons everywhere, linked to mazaindia.jakacloud.com
+- Inside MAZA video section (clips play only when on screen, to save data)
+- Owners section
+- Menu with photos, animated category tabs and an order button on every item
 - English / Malayalam language toggle (remembered per visitor)
 - Embedded Google Map, tap-to-call and directions
 - Sticky Call / WhatsApp / Directions bar on phones

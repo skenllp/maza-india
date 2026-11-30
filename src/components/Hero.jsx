@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLang } from '../i18n.js';
-import { site, waLink, isOpenNow } from '../data/site.js';
-import { ChatIcon, PinIcon } from './Icons.jsx';
+import { site, orderLink, isOpenNow } from '../data/site.js';
+import { ArrowIcon, PinIcon } from './Icons.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -48,8 +48,8 @@ export default function Hero() {
           </motion.p>
 
           <motion.div className="hero__ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7, ease }}>
-            <a className="btn btn--red" href={waLink()} target="_blank" rel="noreferrer">
-              <ChatIcon /> {t('orderWa')}
+            <a className="btn btn--red" href={orderLink()} target="_blank" rel="noreferrer">
+              {t('orderOnline')} <ArrowIcon />
             </a>
             <a className="btn btn--ghost" href={site.mapsLink} target="_blank" rel="noreferrer">
               <PinIcon /> {t('directions')}
@@ -65,9 +65,9 @@ export default function Hero() {
         >
           <motion.div className="hero__frame" style={{ y: imgY }}>
             {site.heroVideo ? (
-              <video src={site.heroVideo} autoPlay muted loop playsInline poster="images/hero.jpg" />
+              <video src={site.heroVideo} autoPlay muted loop playsInline poster="images/burger.jpg" />
             ) : (
-              <motion.img style={{ scale: imgScale }} src="images/hero.jpg" alt="A MAZA box packed with crispy fried chicken" />
+              <motion.img style={{ scale: imgScale }} src="images/burger.jpg" alt="MAZA crispy chicken burger with cheese and lettuce" />
             )}
           </motion.div>
           <motion.div

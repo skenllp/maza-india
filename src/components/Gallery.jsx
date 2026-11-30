@@ -5,7 +5,8 @@ const photos = [
   { src: 'images/in-store.jpg', alt: 'A MAZA box of fried chicken at the restaurant' },
   { src: 'images/cool-wings.jpg', alt: 'Cool Wings in a MAZA box' },
   { src: 'images/family-box.jpg', alt: 'An open MAZA family box' },
-  { src: 'images/box-front.jpg', alt: 'MAZA chicken box', wide: true },
+  { src: 'images/bucket.jpg', alt: 'A MAZA bucket of fried chicken' },
+  { src: 'images/box-front.jpg', alt: 'MAZA chicken box' },
 ];
 
 export default function Gallery() {

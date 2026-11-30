@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLang } from '../i18n.js';
 import { menu } from '../data/menu.js';
-import { waLink } from '../data/site.js';
+import { orderLink } from '../data/site.js';
 import Reveal from './Reveal.jsx';
 import { ArrowIcon } from './Icons.jsx';
 
@@ -66,7 +66,7 @@ export default function Menu() {
                 <p>{item.desc}</p>
                 <div className="dish__foot">
                   {item.price != null ? <span className="dish__price">₹{item.price}</span> : <span />}
-                  <a className="dish__order" href={waLink()} target="_blank" rel="noreferrer" aria-label={`Order ${item.name} on WhatsApp`}>
+                  <a className="dish__order" href={orderLink()} target="_blank" rel="noreferrer" aria-label={`Order ${item.name} online`}>
                     Order <ArrowIcon width={16} height={16} />
                   </a>
                 </div>

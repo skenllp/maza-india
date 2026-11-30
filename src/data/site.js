@@ -7,6 +7,8 @@ export const site = {
   tagline: 'Where great taste meets unforgettable moments.',
   address: 'Parappanangadi, Kerala',
 
+  orderLink: 'https://mazaindia.jakacloud.com/en/', // online ordering
+
   phone: '+919072202029',
   phoneDisplay: '90722 02029',
   whatsapp: '919072202029', // country code + number, no "+"
@@ -27,6 +29,7 @@ export const site = {
 
 export const waLink = () =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+export const orderLink = () => site.orderLink;
 export const telLink = () => `tel:${site.phone}`;
 export const igLink = () => `https://www.instagram.com/${site.instagram}/`;
 
