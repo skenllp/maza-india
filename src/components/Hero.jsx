@@ -10,7 +10,7 @@ const ROTATE_MS = 4500;
 // Cut-out product photos in public/images/hero.
 const products = [
   { id: 'bucket', name: 'Broast Bucket · 8 pcs', alt: 'MAZA bucket of broasted chicken with fries, khubz and dips' },
-  { id: 'burger', name: 'Maza Maple Burger', alt: 'Maza Maple Burger with crispy chicken, cheese and slaw' },
+  { id: 'burger', steam: false, name: 'Maza Maple Burger', alt: 'Maza Maple Burger with crispy chicken, cheese and slaw' },
   { id: 'box', name: 'Broast Box · 2 pcs', alt: 'MAZA box with two pieces of broasted chicken, fries and dips' },
 ];
 
@@ -84,11 +84,13 @@ export default function Hero() {
                   transition={{ duration: 0.7, ease }}
                 />
               </AnimatePresence>
-              <div className="hero__steam" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
+              {product.steam !== false && (
+                <div className="hero__steam" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              )}
             </div>
           </motion.div>
           <p className="hero__caption">{product.name}</p>
