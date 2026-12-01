@@ -5,6 +5,9 @@ import { orderLink } from '../data/site.js';
 import Reveal from './Reveal.jsx';
 import { ArrowIcon } from './Icons.jsx';
 
+// Pops up above a tab when it is picked.
+const emoji = { Broasted: '🍗', 'Buckets & Combos': '🪣', 'Burgers & Sandwiches': '🍔', Sides: '🍟', Drinks: '🥤' };
+
 // Fetch a category's photos before it is opened, so switching tabs feels instant.
 const fetched = new Set();
 const preload = (category) =>
@@ -47,23 +50,19 @@ export default function Menu() {
               >
                 {i === active && <motion.span layoutId="tab-pill" className="tab__pill" transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }} />}
                 <span className="tab__label">{c.category}</span>
+                {i === active && direction !== 0 && (
+                  <span key={active} className="tab__emoji" aria-hidden="true">{emoji[c.category]}</span>
+                )}
               </button>
             ))}
           </div>
         </Reveal>
 
-        {/* The new tab slides in from the side that was tapped, with no wait for the old one. */}
+        {/* After a tab switch the cards pop in one after another (see .menu-grid--pop). */}
         <div className="menu-stage">
-          <motion.div
-            key={cat.category}
-            className="menu-grid"
-            role="tabpanel"
-            initial={direction ? { opacity: 0, x: direction * 48 } : false}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {cat.items.map((item) => (
-              <article key={item.name} className="dish">
+          <div key={cat.category} className={`menu-grid ${direction ? 'menu-grid--pop' : ''}`} role="tabpanel">
+            {cat.items.map((item, i) => (
+              <article key={item.name} className="dish" style={{ '--i': i }}>
                 <div className="dish__img">
                   <img src={item.image} width="800" height="800" alt={item.name} loading="lazy" decoding="async" />
                 </div>
@@ -77,7 +76,7 @@ export default function Menu() {
                 </div>
               </article>
             ))}
-          </motion.div>
+          </div>
         </div>
         <div className="menu__cta">
           <a className="btn btn--red" href={orderLink()} target="_blank" rel="noreferrer">
