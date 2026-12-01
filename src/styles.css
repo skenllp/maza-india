@@ -146,19 +146,19 @@ button { font: inherit; cursor: pointer; }
 .tab--on { color: #fff; }
 .tab__pill { position: absolute; inset: 0; border-radius: 999px; background: var(--red); }
 .tab__label { position: relative; }
-/* Tab switch effects: press squish, emoji pop, cards popping in */
+/* Tab switch effects: emoji rises, cards fade in */
 .tab { transition: transform 0.18s var(--ease), color 0.2s; }
-.tab:active { transform: scale(0.94); }
-.tab__emoji { position: absolute; left: 50%; bottom: 70%; z-index: 2; font-size: 26px; line-height: 1; pointer-events: none; opacity: 0; animation: tab-emoji 0.9s var(--ease); }
+.tabs-wrap { position: relative; }
+.tab__emoji { position: absolute; z-index: 2; font-size: 26px; line-height: 1; pointer-events: none; opacity: 0; animation: tab-emoji 0.9s var(--ease); }
 .tab__emoji img { display: block; width: 40px; height: auto; max-width: none; }
 @keyframes tab-emoji {
-  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.4) rotate(-20deg); }
-  30% { opacity: 1; transform: translate(-50%, -14px) scale(1.15) rotate(8deg); }
-  70% { opacity: 1; transform: translate(-50%, -22px) scale(1) rotate(0); }
-  100% { opacity: 0; transform: translate(-50%, -34px) scale(0.9); }
+  0% { opacity: 0; transform: translate(-50%, calc(-100% + 6px)); }
+  30% { opacity: 1; transform: translate(-50%, calc(-100% - 14px)); }
+  70% { opacity: 1; transform: translate(-50%, calc(-100% - 22px)); }
+  100% { opacity: 0; transform: translate(-50%, calc(-100% - 34px)) scale(0.9); }
 }
-.menu-grid--pop .dish { animation: dish-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i) * 30ms); }
-@keyframes dish-pop { from { opacity: 0; transform: translateY(12px) scale(0.9); } }
+.menu-grid--pop .dish { animation: dish-pop 0.3s ease-out backwards; }
+@keyframes dish-pop { from { opacity: 0; } }
 .menu-stage { overflow-x: clip; padding-top: 8px; margin-top: -8px; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .dish {

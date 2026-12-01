@@ -20,6 +20,15 @@ const preload = (category) =>
 export default function Menu() {
   const [[active, direction], setTab] = useState([0, 0]);
   const cat = menu[active];
+  // Where the emoji pops up, measured from the picked tab.
+  const [pop, setPop] = useState(null);
+  const pick = (i, button) => {
+    if (i === active) return;
+    const tab = button.getBoundingClientRect();
+    const wrap = button.closest('.tabs-wrap').getBoundingClientRect();
+    setPop({ x: tab.left - wrap.left + tab.width / 2, y: tab.top - wrap.top + tab.height * 0.3 });
+    setTab([i, i > active ? 1 : -1]);
+  };
   const ref = useRef(null);
   const near = useInView(ref, { once: true, margin: '600px' });
 
@@ -37,24 +46,27 @@ export default function Menu() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="tabs" role="tablist" aria-label="Menu categories">
-            {menu.map((c, i) => (
-              <button
-                key={c.category}
-                role="tab"
-                aria-selected={i === active}
-                className={`tab ${i === active ? 'tab--on' : ''}`}
-                onPointerEnter={() => preload(c)}
-                onPointerDown={() => preload(c)}
-                onClick={() => i !== active && setTab([i, i > active ? 1 : -1])}
-              >
-                {i === active && <motion.span layoutId="tab-pill" className="tab__pill" transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }} />}
-                <span className="tab__label">{c.category}</span>
-                {i === active && direction !== 0 && (
-                  <span key={active} className="tab__emoji" aria-hidden="true">{emoji[c.category]}</span>
-                )}
-              </button>
-            ))}
+          {/* The emoji sits outside .tabs, which scrolls sideways on phones and would cut it off. */}
+          <div className="tabs-wrap">
+            <div className="tabs" role="tablist" aria-label="Menu categories">
+              {menu.map((c, i) => (
+                <button
+                  key={c.category}
+                  role="tab"
+                  aria-selected={i === active}
+                  className={`tab ${i === active ? 'tab--on' : ''}`}
+                  onPointerEnter={() => preload(c)}
+                  onPointerDown={() => preload(c)}
+                  onClick={(e) => pick(i, e.currentTarget)}
+                >
+                  {i === active && <motion.span layoutId="tab-pill" className="tab__pill" transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} />}
+                  <span className="tab__label">{c.category}</span>
+                </button>
+              ))}
+            </div>
+            {pop && (
+              <span key={active} className="tab__emoji" style={{ left: pop.x, top: pop.y }} aria-hidden="true">{emoji[cat.category]}</span>
+            )}
           </div>
         </Reveal>
 
