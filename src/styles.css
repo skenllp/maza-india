@@ -150,6 +150,7 @@ button { font: inherit; cursor: pointer; }
 .tab { transition: transform 0.18s var(--ease), color 0.2s; }
 .tab:active { transform: scale(0.94); }
 .tab__emoji { position: absolute; left: 50%; bottom: 70%; z-index: 2; font-size: 26px; line-height: 1; pointer-events: none; opacity: 0; animation: tab-emoji 0.9s var(--ease); }
+.tab__emoji img { display: block; width: 40px; height: auto; max-width: none; }
 @keyframes tab-emoji {
   0% { opacity: 0; transform: translate(-50%, 10px) scale(0.4) rotate(-20deg); }
   30% { opacity: 1; transform: translate(-50%, -14px) scale(1.15) rotate(8deg); }

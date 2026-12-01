@@ -5,8 +5,8 @@ import { orderLink } from '../data/site.js';
 import Reveal from './Reveal.jsx';
 import { ArrowIcon } from './Icons.jsx';
 
-// Pops up above a tab when it is picked.
-const emoji = { Broasted: '🍗', 'Buckets & Combos': '🪣', 'Burgers & Sandwiches': '🍔', Sides: '🍟', Drinks: '🥤' };
+// Pops up above a tab when it is picked. There is no emoji for a chicken bucket, so that tab uses our own bucket photo.
+const emoji = { Broasted: '🍗', 'Buckets & Combos': <img src="images/hero/bucket.webp" alt="" />, 'Burgers & Sandwiches': '🍔', Sides: '🍟', Drinks: '🥤' };
 
 // Fetch a category's photos before it is opened, so switching tabs feels instant.
 const fetched = new Set();
