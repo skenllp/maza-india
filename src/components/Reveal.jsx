@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export default function Reveal({ children, delay = 0, y = 32, className = '', as = 'div' }) {
+export default function Reveal({ children, delay = 0, y = 0, className = '', as = 'div' }) {
   const M = motion[as];
   return (
     <M

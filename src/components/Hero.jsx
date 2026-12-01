@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { site, orderLink, isOpenNow } from '../data/site.js';
 import { ArrowIcon, PinIcon } from './Icons.jsx';
 
@@ -15,11 +15,7 @@ const products = [
 ];
 
 export default function Hero() {
-  const ref = useRef(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08]);
   const open = isOpenNow(site.hours);
 
   const [active, setActive] = useState(0);
@@ -35,7 +31,7 @@ export default function Hero() {
   }, [active, auto, reduce]);
 
   return (
-    <section id="top" ref={ref} className="hero">
+    <section id="top" className="hero">
       <div className="container hero__grid">
         <div className="hero__intro">
           <motion.p className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
@@ -67,7 +63,7 @@ export default function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.2, ease }}
         >
-          <motion.div className="hero__stage" style={{ y: stageY, scale: stageScale }}>
+          <div className="hero__stage">
             <div className="hero__ring" aria-hidden="true" />
             <div className="hero__float">
               <AnimatePresence initial={false}>
@@ -92,7 +88,7 @@ export default function Hero() {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
           <p className="hero__caption">{product.name}</p>
           <div className="hero__picks" role="group" aria-label="Featured dishes">
             {products.map((p, i) => (

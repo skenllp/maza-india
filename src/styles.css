@@ -355,6 +355,12 @@ button { font: inherit; cursor: pointer; }
   .dish__order { margin-left: auto; }
   .dish__order { min-height: 36px; font-size: 14px; }
   .menu__cta { margin-top: 24px; }
+  /* Phones: a finger passing over a card while scrolling counts as hover on many phones,
+     which lifted the card and zoomed its photo for a moment. Keep cards still on mobile. */
+  .dish, .dish__img img { transition: none; -webkit-tap-highlight-color: transparent; }
+  .dish:hover { transform: none; border-color: var(--line); box-shadow: 0 20px 40px -32px rgba(26, 17, 16, 0.3); }
+  .dish:hover .dish__img img { transform: none; }
+  .dish__order:hover { gap: 6px; }
 
   .why { gap: 28px; }
   .why__card { padding: 22px; border-radius: 20px; }
