@@ -146,6 +146,7 @@ button { font: inherit; cursor: pointer; }
 .tab--on { color: #fff; }
 .tab__pill { position: absolute; inset: 0; border-radius: 999px; background: var(--red); }
 .tab__label { position: relative; }
+.menu-stage { overflow-x: clip; padding-top: 8px; margin-top: -8px; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .dish {
   position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 260px; padding: 32px;

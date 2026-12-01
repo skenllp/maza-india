@@ -9,6 +9,17 @@ export default function AutoVideo({ src, poster, label, className = '' }) {
     if (!v) return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) return;
+    // Start downloading shortly before the clip scrolls into view (skipped on data saver).
+    const loader = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        loader.disconnect();
+        v.preload = 'auto';
+        if (v.paused && v.readyState === 0) v.load();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    if (!navigator.connection?.saveData) loader.observe(v);
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) v.play().catch(() => {});
@@ -17,7 +28,10 @@ export default function AutoVideo({ src, poster, label, className = '' }) {
       { threshold: 0.25 }
     );
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      loader.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   return (
