@@ -5,6 +5,7 @@ import { ArrowIcon, PinIcon } from './Icons.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 const words = ['TASTE', 'THE', 'MAZA.'];
+const ROTATE_MS = 4500;
 
 // Cut-out product photos in public/images/hero.
 const products = [
@@ -28,9 +29,10 @@ export default function Hero() {
   // Rotate through the products until the visitor picks one.
   useEffect(() => {
     if (!auto || reduce) return;
-    const id = setInterval(() => setActive((i) => (i + 1) % products.length), 4500);
-    return () => clearInterval(id);
-  }, [auto, reduce]);
+    // Restarted for each product so it stays in step with the thumbnail progress ring.
+    const id = setTimeout(() => setActive((i) => (i + 1) % products.length), ROTATE_MS);
+    return () => clearTimeout(id);
+  }, [active, auto, reduce]);
 
   return (
     <section id="top" ref={ref} className="hero">
@@ -67,20 +69,27 @@ export default function Hero() {
         >
           <motion.div className="hero__stage" style={{ y: stageY, scale: stageScale }}>
             <div className="hero__ring" aria-hidden="true" />
-            <AnimatePresence initial={false}>
-              <motion.img
-                key={product.id}
-                className="hero__product"
-                src={`images/hero/${product.id}.webp`}
-                alt={product.alt}
-                width="800"
-                height="700"
-                initial={{ opacity: 0, x: 60, rotate: 6 }}
-                animate={{ opacity: 1, x: 0, rotate: 0 }}
-                exit={{ opacity: 0, x: -60, rotate: -6 }}
-                transition={{ duration: 0.7, ease }}
-              />
-            </AnimatePresence>
+            <div className="hero__float">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={product.id}
+                  className="hero__product"
+                  src={`images/hero/${product.id}.webp`}
+                  alt={product.alt}
+                  width="800"
+                  height="700"
+                  initial={{ opacity: 0, x: 60, rotate: 6 }}
+                  animate={{ opacity: 1, x: 0, rotate: 0 }}
+                  exit={{ opacity: 0, x: -60, rotate: -6 }}
+                  transition={{ duration: 0.7, ease }}
+                />
+              </AnimatePresence>
+              <div className="hero__steam" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
           </motion.div>
           <p className="hero__caption">{product.name}</p>
           <div className="hero__picks" role="group" aria-label="Featured dishes">
@@ -97,6 +106,11 @@ export default function Hero() {
                 }}
               >
                 <img src={`images/hero/${p.id}.webp`} alt="" />
+                {i === active && auto && !reduce && (
+                  <svg className="hero__progress" viewBox="0 0 68 68" aria-hidden="true">
+                    <rect x="1" y="1" width="66" height="66" rx="17" pathLength="100" style={{ animationDuration: `${ROTATE_MS}ms` }} />
+                  </svg>
+                )}
               </button>
             ))}
           </div>

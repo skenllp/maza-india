@@ -104,9 +104,29 @@ button { font: inherit; cursor: pointer; }
 .hero__product { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.35)); }
 .hero__caption { position: relative; margin: 20px 0 0; text-align: center; font-size: 19px; font-weight: 700; color: var(--yellow); }
 .hero__picks { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
-.hero__pick { width: 68px; height: 68px; padding: 6px; border-radius: 18px; border: 2px solid transparent; background: rgba(255, 255, 255, 0.12); transition: background 0.3s, border-color 0.3s; }
+.hero__pick { position: relative; width: 68px; height: 68px; padding: 6px; border-radius: 18px; border: 2px solid transparent; background: rgba(255, 255, 255, 0.12); transition: background 0.3s, border-color 0.3s; }
 .hero__pick img { width: 100%; height: 100%; object-fit: contain; }
 .hero__pick[aria-pressed='true'] { border-color: var(--yellow); background: rgba(255, 255, 255, 0.22); }
+
+/* Hero motion: floating food, steam, thumbnail progress */
+.hero__float { position: absolute; inset: 0; animation: hero-float 5s ease-in-out infinite; }
+.hero__stage::before { animation: hero-shadow 5s ease-in-out infinite; }
+@keyframes hero-float { 50% { transform: translateY(-14px); } }
+@keyframes hero-shadow { 50% { transform: scale(0.88); opacity: 0.7; } }
+.hero__steam { position: absolute; inset: 0; pointer-events: none; }
+.hero__steam span { position: absolute; bottom: 52%; left: 36%; width: 12%; height: 40%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.34), transparent); filter: blur(10px); opacity: 0; animation: hero-steam 6s ease-in-out infinite; }
+.hero__steam span:nth-child(2) { left: 50%; animation-delay: 2s; }
+.hero__steam span:nth-child(3) { left: 60%; animation-delay: 4s; }
+@keyframes hero-steam {
+  0% { opacity: 0; transform: translate(0, 20%) scale(0.7, 0.6); }
+  35% { opacity: 1; }
+  70% { transform: translate(35%, -22%) scale(1, 1); }
+  100% { opacity: 0; transform: translate(-10%, -45%) scale(1.3, 1.15); }
+}
+.hero__pick[aria-pressed='true']:has(.hero__progress) { border-color: rgba(255, 255, 255, 0.25); }
+.hero__progress { position: absolute; top: -2px; left: -2px; width: calc(100% + 4px); height: calc(100% + 4px); fill: none; pointer-events: none; }
+.hero__progress rect { stroke: var(--yellow); stroke-width: 2; stroke-dasharray: 100; animation: hero-progress linear forwards; }
+@keyframes hero-progress { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 
 /* Marquee */
 .marquee { position: relative; z-index: 2; overflow: hidden; background: var(--yellow); padding: 20px 0; transform: rotate(-1.5deg); margin: -18px 0 8px; }
@@ -227,6 +247,8 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee__track { animation: none; }
+  .hero__float, .hero__stage::before { animation: none; }
+  .hero__steam { display: none; }
 }
 
 .section--dark :focus-visible, .ig :focus-visible { outline-color: #fff; }
